@@ -1,0 +1,44 @@
+package com.zimakuinvestments.zimaku.hr.models;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Formula;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.util.Date;
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@MappedSuperclass
+public class Person {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private String firstname;
+    private String lastname;
+    private String othername;
+    @Formula(value="concat(firstname,' ',lastname)")
+    private String fullname;
+
+    private String title;
+    private String initials;
+    private String socialSecurityNumber;
+    private String gender;
+    private String maritalStatus;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date dateOfBirth;
+    private String city;
+    private String address;
+    private String phone;
+    private String mobile;
+    private String email;
+    private String photo;
+
+
+}
